@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settle up — Split with friends</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#5B21B6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDE9FE',
+        'on-primary-container': '#250059',
+        'secondary': '#C8F72B',
+        'on-secondary': '#11160B',
+        'surface': '#F7F8F4',
+        'on-surface': '#111827',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#EFF1EA',
+        'on-surface-variant': '#525866',
+        'outline': '#E5E7EB',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#064E3B',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-surface flex flex-col pb-12" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Task Flow Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="min-w-11 min-h-11 rounded-full bg-surface-container border border-outline text-on-surface inline-flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <div class="text-center">
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Settle up</h1>
+        <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant">Goa Escape &#39;26</span>
+      </div>
+      <div class="w-11" aria-hidden="true"></div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-section">
+      <!-- Lime Summary Card -->
+      <article data-component-id="card-filled-hero" data-component-type="card" data-component-variant="filled" class="bg-secondary text-on-secondary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="text-label-sm uppercase tracking-wide opacity-80">4 transfers settle the trip</span>
+        <p data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile tabular-nums">₹13,490</p>
+        <span data-design-text-token="body-md" class="text-body-md opacity-85">Total amount left to square up across 5 friends</span>
+      </article>
+
+      <!-- Who Pays Whom List -->
+      <section aria-label="Who pays whom" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Who pays whom</h2>
+          <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant">Fewest transfers</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Transfer 1 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container text-on-surface rounded-md p-gutter-md border border-outline flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="flex items-center -space-x-2 shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5fTeL_PoRO9tWijsyvnU_IbJ5D4q5abPMPSVRoCRfPnKZjEuXBgJlLq1Is8-j0dTiREsMalL4jGJorlT_sO9VZ_CSPoMaVbdREi-2L6W0R9eM83W61e_SccsLT8-zRp0fB5ltmjE3RcFfnWB0mX5yMbVYRJMcGrGqCyNpTuaOozCAPUuaHFBTSimE9DraA7eolMNdb5C3KcmhOKkeMTAwoG4GsMFpipZa4Q6YRf4qhIfrtV8" alt="Kabir" class="w-10 h-10 rounded-full object-cover ring-2 ring-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCLZCrpshw30IM6tgTHdK2SQJ9x435DeoNuQGrf1p5YzfTt7yzhMXI9CW2Lu1IUBiqtB4UgxfGS49176td94x7-XNumlQ8Ua0J30m1PUyNtuAuUkCayWr-vdaENu9TuxhbpBB3YrXNXlTSWhYJHOb0QovhFzrAFHnVNfUD2cjJRnufsqY9npwN0oSLcKI6Ntww3_V4AeCSoV8Z04g48S52UnASrP8S06NhOVB68-_nJgpy_EWU" alt="Aarav" class="w-10 h-10 rounded-full object-cover ring-2 ring-surface-container">
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="text-label-lg text-on-surface">Kabir → Aarav</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant">Pays you</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">₹6,830</span>
+              <button type="button" class="min-h-11 px-3.5 rounded-full bg-primary text-on-primary text-label-sm">
+                <span data-design-text-token="label-sm">Remind</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Transfer 2 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container text-on-surface rounded-md p-gutter-md border border-outline flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="flex items-center -space-x-2 shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBaHAjQAwgq4VZ4RQrn-8eJwxmuxJ-sxhqdZFbwSNiJd8pt553mLC9LGUbXNbS76qWtwlGQFd1n4R5aZrexMqER56F6a3c4hB3TyVc1O2vhJBKTu8OOkE_QLMPQ-lSbIHiAVF7eD3FNkC1itwD0key83rYItbJuz4_s5TmpehgpxBYezAk7Y4n3WGYJ7SG1iiYZquQRIC6rgWg9Z2MlvXaFkKA-Tmcf0pkBjv2q_LLf-BMRfP4" alt="Meera" class="w-9 h-9 rounded-full object-cover ring-2 ring-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAl8j3PqDvjw6kKH9czVMlxfs4i1F-FtwfKsrwpUA0LnpRabISKv8md44tvxKbNzSkQ2zf49nGOWBi-bZnpiRbKWSEKpYDAEEhl8OsMuESKp5NppZrPcI1B-QBcGj-oO7Lr5er6a1BDPT1bnWak8HwCikCk4tYYqh-CMv78bydSrgOzXfWzpfByms1Qost8FKJCLYcOZruXm6YOdEraPu-fc8ALGZgiPsXj6RHaJylKc1Ppn7g" alt="Priya" class="w-9 h-9 rounded-full object-cover ring-2 ring-surface-container">
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="text-label-lg text-on-surface">Meera → Priya</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant">Pending</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">₹5,130</span>
+              <button type="button" class="min-h-11 px-3 rounded-full bg-surface-container-low text-on-surface text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Mark paid</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Transfer 3 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container text-on-surface rounded-md p-gutter-md border border-outline flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="flex items-center -space-x-2 shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYvkk_nmZcDZ8KvGoVOFOK7pUKQ_NzJ_Yas4EN7csnnNOEpUzIleMihUrs3__4sZF3rhiZJHsXWBZesH5dLiSZtQ9m8EKEj9rf0muJCJ1OM6pJY_fOsXWrnK5epFb3p1Ex_eoyYEUJNn7Z6MTzLWxMuF2CrKIx-5tf9K1Z6UhINr_n88ngbTfY8ol2uIw7t9DV1Q71xuqz6Ysv70ywEV-7MsfH3eO6h82Cdu3Kl4vfR8w3uRI" alt="Rohan" class="w-10 h-10 rounded-full object-cover ring-2 ring-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCLZCrpshw30IM6tgTHdK2SQJ9x435DeoNuQGrf1p5YzfTt7yzhMXI9CW2Lu1IUBiqtB4UgxfGS49176td94x7-XNumlQ8Ua0J30m1PUyNtuAuUkCayWr-vdaENu9TuxhbpBB3YrXNXlTSWhYJHOb0QovhFzrAFHnVNfUD2cjJRnufsqY9npwN0oSLcKI6Ntww3_V4AeCSoV8Z04g48S52UnASrP8S06NhOVB68-_nJgpy_EWU" alt="Aarav" class="w-10 h-10 rounded-full object-cover ring-2 ring-surface-container">
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="text-label-lg text-on-surface">Rohan → Aarav</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant">Pays you</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">₹1,140</span>
+              <button type="button" class="min-h-11 px-3.5 rounded-full bg-primary text-on-primary text-label-sm">
+                <span data-design-text-token="label-sm">Remind</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Transfer 4 -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-container text-on-surface rounded-md p-gutter-md border border-outline flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="flex items-center -space-x-2 shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYvkk_nmZcDZ8KvGoVOFOK7pUKQ_NzJ_Yas4EN7csnnNOEpUzIleMihUrs3__4sZF3rhiZJHsXWBZesH5dLiSZtQ9m8EKEj9rf0muJCJ1OM6pJY_fOsXWrnK5epFb3p1Ex_eoyYEUJNn7Z6MTzLWxMuF2CrKIx-5tf9K1Z6UhINr_n88ngbTfY8ol2uIw7t9DV1Q71xuqz6Ysv70ywEV-7MsfH3eO6h82Cdu3Kl4vfR8w3uRI" alt="Rohan" class="w-10 h-10 rounded-full object-cover ring-2 ring-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAl8j3PqDvjw6kKH9czVMlxfs4i1F-FtwfKsrwpUA0LnpRabISKv8md44tvxKbNzSkQ2zf49nGOWBi-bZnpiRbKWSEKpYDAEEhl8OsMuESKp5NppZrPcI1B-QBcGj-oO7Lr5er6a1BDPT1bnWak8HwCikCk4tYYqh-CMv78bydSrgOzXfWzpfByms1Qost8FKJCLYcOZruXm6YOdEraPu-fc8ALGZgiPsXj6RHaJylKc1Ppn7g" alt="Priya" class="w-10 h-10 rounded-full object-cover ring-2 ring-surface-container">
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="text-label-lg text-on-surface">Rohan → Priya</span>
+                <span data-design-text-token="label-sm" class="text-label-sm text-on-surface-variant">Pending</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tabular-nums">₹390</span>
+              <button type="button" class="min-h-11 px-3.5 rounded-full bg-surface-container-low text-on-surface text-label-sm">
+                <span data-design-text-token="label-sm">Mark paid</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

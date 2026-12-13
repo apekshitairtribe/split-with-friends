@@ -1,0 +1,11 @@
+# Personal Claude Code settings (not part of the project)
+.claude/
+
+# Secrets, never commit
+.env
+.env.*
+*.pem
+*.key
+
+# Mac system files
+.DS_Store
