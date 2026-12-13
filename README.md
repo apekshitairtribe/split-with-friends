@@ -11,12 +11,15 @@ Double-click `index.html`, or open it in Chrome or Safari. There is nothing to i
 - `index.html`: the front door. Opening it starts the app.
 - `css/styles.css`: how it looks, following `design/DESIGN.md`.
 - `js/money.js`: the maths for splitting, balances and settling up.
-- `js/store.js`: where trips are saved.
+- `js/config.js`: the Supabase address and its public (publishable) key.
+- `js/store.js`: saves and loads trips online.
 - `js/app.js`: the screens and buttons.
 - `docs/PRD.md`: what we're building and why.
 - `design/`: the design system and screen pictures.
 - `tests/`: test results.
 
-## Version 1 limits
+## Where trips are saved
 
-Trips are saved in this browser only, so a shared link opens the trip only on the device that created it. Clearing browser data deletes your trips. Version 2 will save trips online.
+Trips are saved online in Supabase, so a shared link works on every phone. The app reaches the database only through a few database functions, and each one needs the trip's 22-character link code. Which friend you are ("Who are you?") is remembered on each phone.
+
+The link code makes a trip impossible to guess, but it isn't real privacy. Anyone who has the link can see and change the trip, so don't put anything sensitive in it.

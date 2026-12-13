@@ -7,7 +7,7 @@
 - Keep answers short.
 
 # Project: Split with friends
-A phone-first web app for group trips. Someone creates a trip and shares the link, and anyone with the link adds friends and expenses (split equally). The app shows each person's balance and the fewest "who pays whom" payments to settle up. There is no login. Version 1 saves data in this browser only. Full details are in docs/PRD.md.
+A phone-first web app for group trips. Someone creates a trip and shares the link, and anyone with the link adds friends and expenses (split equally). The app shows each person's balance and the fewest "who pays whom" payments to settle up. There is no login. Trips are saved online in Supabase (project `split-with-friends`, Mumbai) through database functions that need the trip's link code; "who you are" stays on each phone. Full details are in docs/PRD.md.
 
 ## Folders
 - `index.html`: the front door. Opening it starts the app.

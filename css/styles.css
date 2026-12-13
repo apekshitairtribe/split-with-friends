@@ -369,3 +369,29 @@ h1, h2, p { margin: 0; }
 .row-button.is-me .tick { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 .foot-note-tight { margin-top: 8px; }
 .card-row.is-mine { border-color: var(--primary-container); box-shadow: inset 4px 0 0 var(--primary); }
+
+/* ---------- Online: saving, loading and offline ---------- */
+
+body.is-busy .btn-primary,
+body.is-busy .square-btn,
+body.is-busy .btn-danger { opacity: .6; pointer-events: none; }
+body.is-busy { cursor: progress; }
+
+.btn-lime {
+  width: 100%; height: 56px; border: 0; border-radius: 9999px;
+  background: var(--secondary); color: var(--on-secondary);
+  font-family: var(--font-display); font-size: 16px; font-weight: 700;
+}
+.empty-icon-muted { background: var(--surface-low); color: var(--on-surface); }
+
+.loading { padding-top: 24px; }
+.skeleton { background: var(--surface-low); border-radius: var(--r-md); margin-bottom: 12px; animation: pulse 1.2s ease-in-out infinite; }
+.skeleton-title { height: 36px; width: 60%; }
+.skeleton-hero { height: 180px; border-radius: var(--r-lg); margin-bottom: 32px; }
+.skeleton-row { height: 76px; }
+@keyframes pulse { 50% { opacity: .5; } }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}

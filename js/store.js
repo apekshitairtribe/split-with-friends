@@ -1,73 +1,118 @@
 /*
  * Where trips are saved.
- * Version 1: in this browser only (localStorage).
- * Version 2 will replace the inside of these functions with an online store;
- * the rest of the app only talks to Store, so it won't need to change much.
+ * Version 2: online in Supabase, through the database "doors" (functions).
+ * Every door except createTrip needs the trip's link code, which is the trip id in the app.
+ * "Who are you?" and the last trip you opened stay on this device (localStorage).
  */
 (function () {
   'use strict';
 
-  var KEY = 'split-with-friends:trips';
   var LAST_KEY = 'split-with-friends:last-trip';
+  var ME_KEY = 'split-with-friends:me';
 
-  function readAll() {
-    try {
-      return JSON.parse(localStorage.getItem(KEY)) || {};
-    } catch (err) {
-      return {};
-    }
+  // ---------- Talking to the database ----------
+
+  function friendlyError(message, extra) {
+    var err = new Error(message);
+    Object.keys(extra || {}).forEach(function (k) { err[k] = extra[k]; });
+    return err;
   }
 
-  function writeAll(trips) {
-    localStorage.setItem(KEY, JSON.stringify(trips));
+  // Call one door, e.g. callDoor('get_trip', { p_code: 'abc' }).
+  function callDoor(name, args) {
+    return fetch(CONFIG.supabaseUrl + '/rest/v1/rpc/' + name, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: CONFIG.supabaseKey
+      },
+      body: JSON.stringify(args)
+    }).catch(function () {
+      throw friendlyError('No internet. Check your connection and try again.', { offline: true });
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (body) {
+        if (res.ok) return body;
+        var message = (body && body.message) || 'Something went wrong. Please try again.';
+        if (body && body.code === 'P0002') throw friendlyError(message, { notFound: true });
+        if (res.status >= 500) throw friendlyError('The server had a problem. Please try again.', { offline: true });
+        throw friendlyError(message);
+      });
+    });
   }
 
-  // Short random id that is hard to guess, e.g. "k3f9x2qa7m".
-  function newId(length) {
-    var chars = 'abcdefghijkmnpqrstuvwxyz23456789';
-    var out = '';
-    var bytes = new Uint8Array(length || 10);
-    crypto.getRandomValues(bytes);
-    for (var i = 0; i < bytes.length; i++) out += chars[bytes[i] % chars.length];
-    return out;
+  // Turn the database's bundle into the shape the screens use.
+  function toTrip(data) {
+    if (!data) return null;
+    return {
+      id: data.code,
+      name: data.name,
+      createdAt: Date.parse(data.createdAt),
+      friends: data.friends || [],
+      expenses: (data.expenses || []).map(function (e) {
+        return {
+          id: e.id,
+          description: e.description,
+          amount: e.amount,
+          paidBy: e.paidBy,
+          splitBetween: e.splitBetween || [],
+          createdAt: Date.parse(e.createdAt)
+        };
+      })
+    };
   }
 
-  function getTrip(id) {
-    return readAll()[id] || null;
-  }
-
-  function saveTrip(trip) {
-    var trips = readAll();
-    trip.updatedAt = Date.now();
-    trips[trip.id] = trip;
-    writeAll(trips);
-    localStorage.setItem(LAST_KEY, trip.id);
+  function remembered(trip) {
+    if (trip) localStorage.setItem(LAST_KEY, trip.id);
     return trip;
   }
 
-  function createTrip(name, friendNames) {
-    var trip = {
-      id: newId(10),
-      name: name,
-      createdAt: Date.now(),
-      friends: friendNames.map(function (n) { return { id: newId(6), name: n }; }),
-      expenses: []
-    };
-    return saveTrip(trip);
+  // ---------- Doors the screens use (all return the whole, fresh trip) ----------
+
+  function loadTrip(code) {
+    return callDoor('get_trip', { p_code: code }).then(toTrip).then(remembered).catch(function (err) {
+      if (err.notFound) return null;
+      throw err;
+    });
   }
+
+  function createTrip(name, friendNames) {
+    return callDoor('create_trip', { p_name: name, p_friend_names: friendNames }).then(toTrip).then(remembered);
+  }
+
+  function addFriend(code, name) {
+    return callDoor('add_friend', { p_code: code, p_name: name }).then(toTrip);
+  }
+
+  function removeFriend(code, friendId) {
+    return callDoor('remove_friend', { p_code: code, p_friend_id: friendId }).then(toTrip);
+  }
+
+  function addExpense(code, e) {
+    return callDoor('add_expense', {
+      p_code: code, p_description: e.description, p_amount: e.amount, p_paid_by: e.paidBy, p_split: e.splitBetween
+    }).then(toTrip);
+  }
+
+  function updateExpense(code, expenseId, e) {
+    return callDoor('update_expense', {
+      p_code: code, p_expense_id: expenseId, p_description: e.description, p_amount: e.amount,
+      p_paid_by: e.paidBy, p_split: e.splitBetween
+    }).then(toTrip);
+  }
+
+  function deleteExpense(code, expenseId) {
+    return callDoor('delete_expense', { p_code: code, p_expense_id: expenseId }).then(toTrip);
+  }
+
+  // ---------- Kept on this device only ----------
 
   function lastTripId() {
-    var id = localStorage.getItem(LAST_KEY);
-    return id && getTrip(id) ? id : null;
+    return localStorage.getItem(LAST_KEY);
   }
 
-  function rememberTrip(id) {
-    localStorage.setItem(LAST_KEY, id);
+  function forgetTrip(code) {
+    if (localStorage.getItem(LAST_KEY) === code) localStorage.removeItem(LAST_KEY);
   }
-
-  // "Who am I?" for each trip, remembered on this device only (no login).
-  // Stored as { tripId: friendId }. Stays on this device even in Version 2.
-  var ME_KEY = 'split-with-friends:me';
 
   function readMe() {
     try {
@@ -77,24 +122,28 @@
     }
   }
 
-  function getMe(tripId) {
-    return readMe()[tripId] || null;
+  // "Who am I?" for each trip: { tripCode: friendId }.
+  function getMe(code) {
+    return readMe()[code] || null;
   }
 
-  function setMe(tripId, friendId) {
+  function setMe(code, friendId) {
     var me = readMe();
-    if (friendId) me[tripId] = friendId;
-    else delete me[tripId];
+    if (friendId) me[code] = friendId;
+    else delete me[code];
     localStorage.setItem(ME_KEY, JSON.stringify(me));
   }
 
   window.Store = {
-    newId: newId,
-    getTrip: getTrip,
-    saveTrip: saveTrip,
+    loadTrip: loadTrip,
     createTrip: createTrip,
+    addFriend: addFriend,
+    removeFriend: removeFriend,
+    addExpense: addExpense,
+    updateExpense: updateExpense,
+    deleteExpense: deleteExpense,
     lastTripId: lastTripId,
-    rememberTrip: rememberTrip,
+    forgetTrip: forgetTrip,
     getMe: getMe,
     setMe: setMe
   };
